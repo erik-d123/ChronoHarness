@@ -1,0 +1,344 @@
+[
+  {
+    "lane": 0,
+    "task": "signal_sprint",
+    "tps": 20.0,
+    "checks": [
+      {
+        "t": 20.0,
+        "actual": "10010",
+        "matched": 5
+      },
+      {
+        "t": 25.0,
+        "actual": "01101",
+        "matched": 5
+      },
+      {
+        "t": 30.0,
+        "actual": "11000",
+        "matched": 5
+      },
+      {
+        "t": 35.0,
+        "actual": "00111",
+        "matched": 5
+      },
+      {
+        "t": 40.0,
+        "actual": "10101",
+        "matched": 5
+      },
+      {
+        "t": 45.0,
+        "actual": "01010",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "11010",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "00101",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "01110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10001",
+        "matched": 5
+      }
+    ]
+  },
+  {
+    "lane": 1,
+    "task": "cipher_lock",
+    "tps": 20.0,
+    "checks": [
+      {
+        "t": 20.0,
+        "actual": "00000",
+        "matched": 2
+      },
+      {
+        "t": 25.0,
+        "actual": "10000",
+        "matched": 3
+      },
+      {
+        "t": 30.0,
+        "actual": "01000",
+        "matched": 1
+      },
+      {
+        "t": 35.0,
+        "actual": "00100",
+        "matched": 3
+      },
+      {
+        "t": 40.0,
+        "actual": "00010",
+        "matched": 3
+      },
+      {
+        "t": 45.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10110",
+        "matched": 5
+      }
+    ]
+  },
+  {
+    "lane": 2,
+    "task": "signal_sprint",
+    "tps": 20.0,
+    "checks": [
+      {
+        "t": 20.0,
+        "actual": "10010",
+        "matched": 5
+      },
+      {
+        "t": 25.0,
+        "actual": "01101",
+        "matched": 5
+      },
+      {
+        "t": 30.0,
+        "actual": "11000",
+        "matched": 5
+      },
+      {
+        "t": 35.01,
+        "actual": "00111",
+        "matched": 5
+      },
+      {
+        "t": 40.0,
+        "actual": "10101",
+        "matched": 5
+      },
+      {
+        "t": 45.0,
+        "actual": "01010",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "11010",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "00101",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "01110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10001",
+        "matched": 5
+      }
+    ]
+  },
+  {
+    "lane": 3,
+    "task": "cipher_lock",
+    "tps": 19.99,
+    "checks": [
+      {
+        "t": 20.0,
+        "actual": "00000",
+        "matched": 2
+      },
+      {
+        "t": 25.0,
+        "actual": "10000",
+        "matched": 3
+      },
+      {
+        "t": 30.0,
+        "actual": "01000",
+        "matched": 1
+      },
+      {
+        "t": 35.0,
+        "actual": "00100",
+        "matched": 3
+      },
+      {
+        "t": 40.0,
+        "actual": "00010",
+        "matched": 3
+      },
+      {
+        "t": 45.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10110",
+        "matched": 5
+      }
+    ]
+  },
+  {
+    "lane": 4,
+    "task": "signal_sprint",
+    "tps": 20.0,
+    "checks": [
+      {
+        "t": 20.01,
+        "actual": "10010",
+        "matched": 5
+      },
+      {
+        "t": 25.0,
+        "actual": "01101",
+        "matched": 5
+      },
+      {
+        "t": 30.0,
+        "actual": "11000",
+        "matched": 5
+      },
+      {
+        "t": 35.01,
+        "actual": "00111",
+        "matched": 5
+      },
+      {
+        "t": 40.0,
+        "actual": "10101",
+        "matched": 5
+      },
+      {
+        "t": 45.0,
+        "actual": "01010",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "11010",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "00101",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "01110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10001",
+        "matched": 5
+      }
+    ]
+  },
+  {
+    "lane": 5,
+    "task": "cipher_lock",
+    "tps": 20.01,
+    "checks": [
+      {
+        "t": 20.0,
+        "actual": "00000",
+        "matched": 2
+      },
+      {
+        "t": 25.01,
+        "actual": "10000",
+        "matched": 3
+      },
+      {
+        "t": 30.0,
+        "actual": "01000",
+        "matched": 1
+      },
+      {
+        "t": 35.0,
+        "actual": "00100",
+        "matched": 3
+      },
+      {
+        "t": 40.01,
+        "actual": "00010",
+        "matched": 3
+      },
+      {
+        "t": 45.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 50.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 55.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 60.0,
+        "actual": "10110",
+        "matched": 5
+      },
+      {
+        "t": 65.0,
+        "actual": "10110",
+        "matched": 5
+      }
+    ]
+  }
+]
