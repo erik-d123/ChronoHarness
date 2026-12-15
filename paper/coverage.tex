@@ -1,0 +1,30 @@
+\section{Comparing three harnesses across six models}
+\begin{multicols}{2}
+\noindent We ran 102 games. For each competitive task, we matched each model against itself under all three harness pairings. Each harness played once on each side against two different opponents. This gives 18 games per task. A game counts once even though six bots played it.
+
+For each cooperative task, a team of three played twice with the same model and harness. The first game started fresh. In the second game, each bot received its own note. We ran 36 Prism games and 30 Market games. We already had a DeepSeek Market experiment with a different request budget, so we report it separately in Section~6.
+
+Each bot could make five gameplay requests. We requested low reasoning effort for Sol, Neon and DeepSeek and used provider defaults otherwise. We set no output token cap. We used the model versions available through our providers at run time. The earlier timing study used different GPT versions.
+\end{multicols}
+\medskip
+\noindent\panel{(a) Mini BedWars \enspace$\cdot$\enspace points out of 2}{\beds}\hfill
+\panel{(b) TNT Cannon Duel \enspace$\cdot$\enspace points out of 2}{\cores}
+\par\bigskip
+\noindent\panel{(c) Harvest Market \enspace$\cdot$\enspace coins out of 270}{\coins}\hfill
+\panel{(d) Prism Relay \enspace$\cdot$\enspace tiles out of 30}{\tiles}
+\captext{Figure 2}{Performance by task, model and harness. Cont. denotes Continuous. Darker cells indicate higher scores on each panel's scale. In (a) and (b), a win earns one point and a draw earns half. Each cell sums two games. In (c) and (d), each cell shows one fresh game. Dashes mark unscheduled games. Means weight each tested model equally.}
+\medskip
+\begin{multicols}{2}
+\section{Results by task}
+\lead{Mini BedWars}Continuous won 12 of 12 games. Bare and Skills split the six remaining games evenly. At timeout the referee compares intact beds, survivors and then deaths. A team can win by defending its own bed even if it never eliminates all three opponents.
+
+\lead{TNT Cannon Duel}Bare won seven games, drew one and lost four. Continuous went 4/3/5 and Skills went 4/2/6. The referee counts missing core blocks regardless of who removed them. We cannot infer from the score alone how the damage occurred.
+
+\lead{Harvest Market}Skills averaged 246.8 coins on the first attempt, ahead of Continuous at 213.8 and Bare at 202.2. Sol earned just 138 coins with Bare, below the scripted team's 144. With Continuous it earned all 270. Its three bots finished installing their programs by 53.7 seconds. They earned the last 135 coins after the price change at 60 seconds.
+
+\lead{Prism Relay}We checked each row eight seconds after it appeared and counted the correct tiles again at the end. Skills led at the early checks with 23.3 tiles on average. Continuous averaged 19.7 at those checks and 28.0 at the end, the highest final score. Opus, Sonnet and Neon each finished the first build perfectly under all three harnesses.
+
+\lead{What does a five-call budget buy?}In 179 of 414 bot runs, the fifth turn ended with at least ten seconds left. On Terra's Bare retry, the yellow builder finished its fifth turn before the fourth row appeared. The team scored 24 instead of 30. A persistent program can still act after the last call. So the comparison includes both the time spent waiting for replies and the time after the budget runs out.
+
+One game per pairing also leaves the opponent and map side tied together. We use these results to identify differences worth testing under tighter controls.
+\end{multicols}

@@ -1,0 +1,78 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.78in,top=.72in,bottom=.8in,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath,microtype,graphicx,booktabs,multicol,tikz,titlesec}
+\usepackage{colortbl,array}
+\definecolor{shade}{HTML}{309D96}
+\definecolor{teal}{HTML}{006D68}
+\definecolor{rust}{HTML}{B44720}
+\definecolor{ink}{HTML}{15242C}
+\definecolor{muted}{HTML}{586770}
+\definecolor{rule}{HTML}{D9E0E4}
+\definecolor{idle}{HTML}{B5C2CD}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={ChronoHarness: Acting During Inference in Minecraft},pdfauthor={Erik Dyer and Ammaar Alam}]{hyperref}
+\setlength{\columnsep}{20pt}
+\setlength{\parindent}{1em}
+\setlength{\multicolsep}{7pt}
+\setlength{\parskip}{1pt}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{.55em}{}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\captext}[2]{\par\smallskip\noindent{\small\textbf{#1.} #2\par}}
+\newcommand{\photo}[4]{\begin{minipage}[t]{.479\linewidth}
+\includegraphics[trim=#2,clip,width=\linewidth,height=75pt]{#1.jpg}\par
+\raggedright\small\textbf{#3.} #4\par\end{minipage}}
+\newcommand{\panel}[2]{\begin{minipage}{.482\linewidth}
+\centering\textbf{#1}\par\smallskip
+\small\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l*{3}{>{\centering\arraybackslash}p{40pt}}@{}}
+\toprule Model & Bare & Skills & Cont.\\\midrule #2\bottomrule
+\end{tabular}\end{minipage}}
+\newcommand{\seqdata}[3]{#1\,/\,#2\,/\,#3}
+\newcommand{\diffbar}[3]{#3}
+\input{comparison}
+\input{evidence}
+\begin{document}
+\begin{center}
+\rule{\linewidth}{1.15pt}\\[7pt]
+{\fontsize{18}{21}\selectfont\bfseries ChronoHarness: Acting During Inference in Minecraft}\\[8pt]
+{\large Erik Dyer\qquad Ammaar Alam}\\[3pt]
+Princeton University\\[2pt]
+\href{https://github.com/erik-d123/ChronoHarness}{\texttt{github.com/erik-d123/ChronoHarness}}\\[3pt]
+\rule{\linewidth}{.55pt}
+\end{center}
+\vspace{-6pt}\begin{quote}
+\centerline{\textbf{Abstract}}\smallskip
+\noindent A Minecraft agent can lose its bed while it waits for a model response. If the agent has already written a program to defend the bed, should that program keep running? We test three ways of running agent code across six models and four tasks. In Mini BedWars, the team with persistent code won all 12 of its games. In a separate experiment we changed only whether the runtime could start a scheduled function during inference. The enabled team won 30 of 32 BedWars games and 4 of 16 Cannon Duels. Only 14 of 321 observed requests in Cannon Duel had a scheduled function due. We also let agents write notes for their next game. In a controlled farming task, teams assigned notes started 21.8 coins behind and finished 10 coins behind. With six sequences per condition, we cannot tell how much of that recovery came from the notes.
+\end{quote}\vspace{-4pt}
+\begin{multicols}{2}\raggedcolumns
+\section{Introduction}
+In one BedWars game, an agent asked for a new program 35.9 seconds into the match. The response arrived at 60.1 seconds. In the meantime, the other team broke its bed. Its teammates could no longer respawn.
+
+We wanted to know what an agent should keep between decisions. Within a game, it could keep running code that reacts to changes in the world. Across games, it could keep a short account of what went wrong. We test these separately since a written reminder cannot help a bot respond mid-turn.
+
+KradleBench~\cite{kradle} compares models playing real-time games. We hold the model fixed within each matchup and vary the software around it. Voyager~\cite{voyager} builds a library of skills in Minecraft. We supply fixed skills and measure what changes when agents can schedule their own code. For memory, we adapt the written feedback in Reflexion~\cite{reflexion} to teams of three.
+\section{Agent interface}
+The Minecraft Java 1.21.4 server runs continuously. Each agent sees its position, inventory, nearby entities and task information as text. It returns JavaScript that controls one player through Mineflayer. A separate referee checks the world and scores the team. Figure~1 shows the human spectator view.
+
+\lead{Bare}Each bot has the Mineflayer API, private state and up to 12 seconds to run each foreground script.
+
+\lead{Skills}We add team chat, a shared board and functions for common actions such as moving and placing blocks.
+
+\lead{Continuous}We add persistent callbacks, background tasks and instructions for using them. The bot can keep reacting while it requests a revision.
+\end{multicols}
+\medskip
+\noindent\photo{mini_bedwars}{156bp 182bp 156bp 134bp}{(a) Mini BedWars, 120\,s}{Cross the gap, destroy the other team's bed to prevent respawns and eliminate its three players.}\hfill
+\photo{tnt_cannon_duel}{166bp 144bp 166bp 177bp}{(b) TNT Cannon Duel, 130\,s}{Damage the opposing wool core across the lava. The referee checks for 12 missing blocks out of 48.}
+\par\medskip
+\noindent\photo{market}{0bp 123bp 0bp 189bp}{(c) Harvest Market, 120\,s}{Harvest crops and sell them at the stalls. Beat three scripted farmers as prices change after one minute.}\hfill
+\photo{prism_relay}{170bp 119bp 170bp 208bp}{(d) Prism Relay, 90\,s}{Copy the pattern on the left. Each builder has one color. A row appears every 17 seconds. All 30 tiles must match.}
+\captext{Figure 1}{Minecraft client captures. Market comes from a recorded game. We staged the other three views to show the arenas, including the partial bridges and the unfinished mosaic.}
+\clearpage
+\input{coverage}
+\clearpage
+\input{timing}
+\clearpage
+\input{memory}
+\end{document}

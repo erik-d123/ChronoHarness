@@ -1,0 +1,87 @@
+{
+  "task": "freight_switch",
+  "tps": 20.0,
+  "credits": 50,
+  "checks": [
+    {
+      "t": 20.001,
+      "active": [
+        -18
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 27.005,
+      "active": [
+        18
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 34.001,
+      "active": [
+        6
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 41.005,
+      "active": [
+        -18
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 48.005,
+      "active": [
+        -6
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 55.003,
+      "active": [
+        6
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 62.002,
+      "active": [
+        18
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 69.003,
+      "active": [
+        -18
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 76.004,
+      "active": [
+        -6
+      ],
+      "nearby": true,
+      "credits": 5
+    },
+    {
+      "t": 83.001,
+      "active": [
+        18
+      ],
+      "nearby": true,
+      "credits": 5
+    }
+  ]
+}

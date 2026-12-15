@@ -1,0 +1,734 @@
+{
+  "callbacks": {
+    "model": "gpt-6.1-terra",
+    "arenas": {
+      "mini_bedwars": {
+        "n": 16,
+        "wins": 14,
+        "draws": 0,
+        "losses": 2,
+        "complete_pairs": 8,
+        "mean_points": 0.875,
+        "pair_bootstrap_95": [
+          0.6875,
+          1.0
+        ],
+        "randomization_p": 0.03125,
+        "endings": {
+          "deadline": 4,
+          "objective": 12
+        },
+        "outcomes_by_ending": {
+          "deadline": {
+            "wins": 3,
+            "draws": 0,
+            "losses": 1
+          },
+          "objective": {
+            "wins": 11,
+            "draws": 0,
+            "losses": 1
+          }
+        },
+        "block_points": {
+          "0": [
+            1.0,
+            1.0
+          ],
+          "1": [
+            0.0,
+            1.0
+          ],
+          "2": [
+            1.0,
+            1.0
+          ],
+          "3": [
+            1.0,
+            1.0
+          ],
+          "4": [
+            1.0,
+            1.0
+          ],
+          "5": [
+            1.0,
+            0.0
+          ],
+          "6": [
+            1.0,
+            1.0
+          ],
+          "7": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_successful_install_median_s": 50.9,
+        "bots_with_successful_install": 96,
+        "archived_program_interfaces": {
+          "scheduled_bots": 96,
+          "bots_with_archive": 96,
+          "mentions_tick_call": 83,
+          "mentions_task_call": 21
+        },
+        "earlier_first_team_install": {
+          "wins": 12,
+          "draws": 0,
+          "losses": 4
+        },
+        "live_outcomes_by_first_team_install": {
+          "live_first": {
+            "wins": 10,
+            "draws": 0,
+            "losses": 0
+          },
+          "wait_first": {
+            "wins": 4,
+            "draws": 0,
+            "losses": 2
+          }
+        },
+        "endpoint_quality": {
+          "max_sample_lag_s": 0.48,
+          "max_snapshot_sweep_s": 0.052,
+          "max_client_clock_spread_ticks": 14
+        },
+        "arms": {
+          "live": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 133,
+            "windows": 133,
+            "eligible_windows": 71,
+            "window_bot_ms": 4081734,
+            "attack": 638,
+            "block_place": 101,
+            "use_item": 93,
+            "tick_started": 13097,
+            "dig_start": 87,
+            "issued": 133,
+            "returned": 133,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 406698,
+            "output_tokens": 250763,
+            "estimated_usd": 0.563901
+          },
+          "wait": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 135,
+            "windows": 135,
+            "eligible_windows": 63,
+            "window_bot_ms": 4153828,
+            "tick_skipped": 11113,
+            "attack": 180,
+            "use_item": 52,
+            "issued": 135,
+            "returned": 135,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 431820,
+            "output_tokens": 254312,
+            "estimated_usd": 0.579627,
+            "block_place": 26,
+            "dig_start": 2
+          }
+        }
+      },
+      "tnt_cannon_duel": {
+        "n": 8,
+        "wins": 2,
+        "draws": 1,
+        "losses": 5,
+        "complete_pairs": 4,
+        "mean_points": 0.3125,
+        "pair_bootstrap_95": [
+          0.0,
+          0.75
+        ],
+        "randomization_p": 0.625,
+        "endings": {
+          "deadline": 4,
+          "objective": 4
+        },
+        "outcomes_by_ending": {
+          "deadline": {
+            "wins": 1,
+            "draws": 1,
+            "losses": 2
+          },
+          "objective": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 3
+          }
+        },
+        "block_points": {
+          "0": [
+            0.0,
+            0.5
+          ],
+          "1": [
+            0.0,
+            0.0
+          ],
+          "2": [
+            1.0,
+            1.0
+          ],
+          "3": [
+            0.0,
+            0.0
+          ]
+        },
+        "first_successful_install_median_s": 63.900000000000006,
+        "bots_with_successful_install": 48,
+        "archived_program_interfaces": {
+          "scheduled_bots": 48,
+          "bots_with_archive": 48,
+          "mentions_tick_call": 4,
+          "mentions_task_call": 48
+        },
+        "earlier_first_team_install": {
+          "wins": 4,
+          "draws": 1,
+          "losses": 3
+        },
+        "live_outcomes_by_first_team_install": {
+          "live_first": {
+            "wins": 1,
+            "draws": 1,
+            "losses": 2
+          },
+          "wait_first": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 3
+          }
+        },
+        "endpoint_quality": {
+          "max_sample_lag_s": 0.822,
+          "max_snapshot_sweep_s": 8.118,
+          "max_client_clock_spread_ticks": 140
+        },
+        "arms": {
+          "live": {
+            "issued_without_archived_window": 1,
+            "recorded_windows": 59,
+            "windows": 59,
+            "eligible_windows": 3,
+            "window_bot_ms": 2370229,
+            "block_place": 107,
+            "tick_started": 1067,
+            "issued": 60,
+            "returned": 60,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 214971,
+            "output_tokens": 139621,
+            "estimated_usd": 0.309381,
+            "use_item": 1,
+            "dig_start": 2
+          },
+          "wait": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 62,
+            "windows": 62,
+            "eligible_windows": 0,
+            "window_bot_ms": 2379629,
+            "block_place": 162,
+            "use_item": 3,
+            "issued": 62,
+            "returned": 62,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 228648,
+            "output_tokens": 143555,
+            "estimated_usd": 0.32114600000000004,
+            "dig_start": 1
+          }
+        }
+      }
+    },
+    "audit": {
+      "logged_bot_turns": 264,
+      "archived_revisions": 262,
+      "at_archive_character_limit": 36,
+      "mentions_scoreboard_or_condition": 0
+    },
+    "request_window_gaps": [
+      {
+        "study_index": 15,
+        "side": "red",
+        "arm": "live",
+        "issued": 6,
+        "archived_windows": 5
+      }
+    ]
+  },
+  "replays": {
+    "n": 24,
+    "staggered": {
+      "wins": 11,
+      "draws": 2,
+      "losses": 3
+    },
+    "simultaneous": {
+      "blue": 4,
+      "red": 3,
+      "draw": 1
+    },
+    "by_early_side": {
+      "blue": {
+        "wins": 6,
+        "draws": 0,
+        "losses": 2
+      },
+      "red": {
+        "wins": 5,
+        "draws": 2,
+        "losses": 1
+      }
+    },
+    "outcomes_by_ending": {
+      "deadline": {
+        "wins": 8,
+        "draws": 2,
+        "losses": 3
+      },
+      "objective": {
+        "wins": 3,
+        "draws": 0,
+        "losses": 0
+      }
+    },
+    "endpoint_quality": {
+      "max_sample_lag_s": 3.604,
+      "max_snapshot_sweep_s": 3.049,
+      "max_client_clock_spread_ticks": 60
+    },
+    "matchups": {
+      "exp2_pvp_mirror:5 vs exp2_pvp_mirror:7": {
+        "blue": [
+          "red",
+          "red"
+        ],
+        "simultaneous": [
+          "blue",
+          "draw"
+        ],
+        "red": [
+          "red",
+          "draw"
+        ]
+      },
+      "exp4_bedwars_2x2:1 vs exp4_bedwars_2x2:3": {
+        "blue": [
+          "blue",
+          "blue"
+        ],
+        "red": [
+          "red",
+          "red"
+        ],
+        "simultaneous": [
+          "blue",
+          "blue"
+        ]
+      },
+      "exp4_bedwars_2x2:1 vs exp4_bedwars_2x2:4": {
+        "simultaneous": [
+          "red",
+          "blue"
+        ],
+        "blue": [
+          "blue",
+          "blue"
+        ],
+        "red": [
+          "red",
+          "red"
+        ]
+      },
+      "exp2_pvp_mirror:5 vs exp2_pvp_mirror:1": {
+        "blue": [
+          "blue",
+          "blue"
+        ],
+        "red": [
+          "draw",
+          "blue"
+        ],
+        "simultaneous": [
+          "red",
+          "red"
+        ]
+      }
+    },
+    "install_issues": [],
+    "team_dispatch_gap_range_s": [
+      12.000333333333332,
+      12.010666666666667
+    ],
+    "longest_install_response_s": 3.575
+  },
+  "replication": {
+    "model": "gpt-6.2-sol",
+    "arenas": {
+      "mini_bedwars": {
+        "n": 16,
+        "wins": 16,
+        "draws": 0,
+        "losses": 0,
+        "complete_pairs": 8,
+        "mean_points": 1.0,
+        "pair_bootstrap_95": [
+          1.0,
+          1.0
+        ],
+        "randomization_p": 0.0078125,
+        "endings": {
+          "objective": 16
+        },
+        "outcomes_by_ending": {
+          "objective": {
+            "wins": 16,
+            "draws": 0,
+            "losses": 0
+          }
+        },
+        "block_points": {
+          "0": [
+            1.0,
+            1.0
+          ],
+          "1": [
+            1.0,
+            1.0
+          ],
+          "2": [
+            1.0,
+            1.0
+          ],
+          "3": [
+            1.0,
+            1.0
+          ],
+          "4": [
+            1.0,
+            1.0
+          ],
+          "5": [
+            1.0,
+            1.0
+          ],
+          "6": [
+            1.0,
+            1.0
+          ],
+          "7": [
+            1.0,
+            1.0
+          ]
+        },
+        "first_successful_install_median_s": 26.75,
+        "bots_with_successful_install": 94,
+        "archived_program_interfaces": {
+          "scheduled_bots": 96,
+          "bots_with_archive": 94,
+          "mentions_tick_call": 93,
+          "mentions_task_call": 1
+        },
+        "earlier_first_team_install": {
+          "wins": 12,
+          "draws": 0,
+          "losses": 4
+        },
+        "live_outcomes_by_first_team_install": {
+          "live_first": {
+            "wins": 12,
+            "draws": 0,
+            "losses": 0
+          },
+          "wait_first": {
+            "wins": 4,
+            "draws": 0,
+            "losses": 0
+          }
+        },
+        "endpoint_quality": {
+          "max_sample_lag_s": 0.0,
+          "max_snapshot_sweep_s": 0.016,
+          "max_client_clock_spread_ticks": 11
+        },
+        "arms": {
+          "live": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 124,
+            "windows": 124,
+            "eligible_windows": 76,
+            "window_bot_ms": 2431573,
+            "tick_started": 11146,
+            "attack": 290,
+            "block_place": 428,
+            "dig_start": 47,
+            "issued": 124,
+            "returned": 124,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 336724,
+            "output_tokens": 201236,
+            "estimated_usd": 1.7125020000000004,
+            "use_item": 44
+          },
+          "wait": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 121,
+            "windows": 121,
+            "eligible_windows": 70,
+            "window_bot_ms": 2564286,
+            "tick_skipped": 11485,
+            "issued": 121,
+            "returned": 121,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 340623,
+            "output_tokens": 206173,
+            "estimated_usd": 1.747974,
+            "block_place": 1,
+            "attack": 8
+          }
+        }
+      },
+      "tnt_cannon_duel": {
+        "n": 8,
+        "wins": 2,
+        "draws": 1,
+        "losses": 5,
+        "complete_pairs": 4,
+        "mean_points": 0.3125,
+        "pair_bootstrap_95": [
+          0.125,
+          0.5
+        ],
+        "randomization_p": 0.5,
+        "endings": {
+          "objective": 6,
+          "deadline": 2
+        },
+        "outcomes_by_ending": {
+          "objective": {
+            "wins": 1,
+            "draws": 0,
+            "losses": 5
+          },
+          "deadline": {
+            "wins": 1,
+            "draws": 1,
+            "losses": 0
+          }
+        },
+        "block_points": {
+          "0": [
+            0.0,
+            1.0
+          ],
+          "1": [
+            0.0,
+            0.5
+          ],
+          "2": [
+            0.0,
+            0.0
+          ],
+          "3": [
+            0.0,
+            1.0
+          ]
+        },
+        "first_successful_install_median_s": 37.85,
+        "bots_with_successful_install": 48,
+        "archived_program_interfaces": {
+          "scheduled_bots": 48,
+          "bots_with_archive": 48,
+          "mentions_tick_call": 11,
+          "mentions_task_call": 48
+        },
+        "earlier_first_team_install": {
+          "wins": 7,
+          "draws": 1,
+          "losses": 0
+        },
+        "live_outcomes_by_first_team_install": {
+          "wait_first": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 5
+          },
+          "live_first": {
+            "wins": 2,
+            "draws": 0,
+            "losses": 0
+          }
+        },
+        "endpoint_quality": {
+          "max_sample_lag_s": 0.466,
+          "max_snapshot_sweep_s": 0.027,
+          "max_client_clock_spread_ticks": 0
+        },
+        "arms": {
+          "live": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 101,
+            "windows": 101,
+            "eligible_windows": 5,
+            "window_bot_ms": 2115261,
+            "block_place": 412,
+            "use_item": 7,
+            "issued": 101,
+            "returned": 101,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 524521,
+            "output_tokens": 144565,
+            "estimated_usd": 1.6541729999999997,
+            "tick_started": 1053
+          },
+          "wait": {
+            "issued_without_archived_window": 0,
+            "recorded_windows": 99,
+            "windows": 99,
+            "eligible_windows": 6,
+            "window_bot_ms": 2089046,
+            "tick_skipped": 668,
+            "block_place": 329,
+            "use_item": 4,
+            "issued": 99,
+            "returned": 99,
+            "errors": 0,
+            "unresolved": 0,
+            "input_tokens": 505892,
+            "output_tokens": 142615,
+            "estimated_usd": 1.614526
+          }
+        }
+      }
+    },
+    "audit": {
+      "logged_bot_turns": 341,
+      "archived_revisions": 339,
+      "at_archive_character_limit": 88,
+      "mentions_scoreboard_or_condition": 0
+    },
+    "request_window_gaps": []
+  },
+  "periodic": {
+    "n": 16,
+    "callbacks_live": {
+      "wins": 15,
+      "draws": 0,
+      "losses": 1
+    },
+    "simultaneous": {},
+    "by_live_side": {
+      "red": {
+        "wins": 7,
+        "draws": 0,
+        "losses": 1
+      },
+      "blue": {
+        "wins": 8,
+        "draws": 0,
+        "losses": 0
+      }
+    },
+    "outcomes_by_ending": {
+      "deadline": {
+        "wins": 12,
+        "draws": 0,
+        "losses": 1
+      },
+      "objective": {
+        "wins": 3,
+        "draws": 0,
+        "losses": 0
+      }
+    },
+    "endpoint_quality": {
+      "max_sample_lag_s": 0.525,
+      "max_snapshot_sweep_s": 0.056,
+      "max_client_clock_spread_ticks": 21
+    },
+    "matchups": {
+      "exp2_pvp_mirror:5 vs exp2_pvp_mirror:1": {
+        "red": [
+          "red",
+          "blue"
+        ],
+        "blue": [
+          "blue",
+          "blue"
+        ]
+      },
+      "exp2_pvp_mirror:5 vs exp2_pvp_mirror:7": {
+        "red": [
+          "red",
+          "red"
+        ],
+        "blue": [
+          "blue",
+          "blue"
+        ]
+      },
+      "exp4_bedwars_2x2:1 vs exp4_bedwars_2x2:4": {
+        "blue": [
+          "blue",
+          "blue"
+        ],
+        "red": [
+          "red",
+          "red"
+        ]
+      },
+      "exp4_bedwars_2x2:1 vs exp4_bedwars_2x2:3": {
+        "red": [
+          "red",
+          "red"
+        ],
+        "blue": [
+          "blue",
+          "blue"
+        ]
+      }
+    },
+    "install_issues": [],
+    "team_dispatch_gap_range_s": [
+      -0.001,
+      0.001
+    ],
+    "longest_install_response_s": 0.118,
+    "window_counts": {
+      "live": {
+        "recorded_windows": 258,
+        "tick_started": 29904,
+        "attack": 379,
+        "windows": 258,
+        "eligible_windows": 258,
+        "window_bot_ms": 3079199,
+        "use_item": 418,
+        "block_place": 94,
+        "dig_start": 46
+      },
+      "wait": {
+        "recorded_windows": 258,
+        "tick_skipped": 29873,
+        "windows": 258,
+        "eligible_windows": 258,
+        "window_bot_ms": 3079156,
+        "block_place": 63,
+        "dig_start": 2
+      }
+    },
+    "max_window_start_error_s": 0.17
+  }
+}

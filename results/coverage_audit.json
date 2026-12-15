@@ -1,0 +1,43 @@
+{
+  "billed_replies_all": 2148,
+  "billed_replies_plan": 1971,
+  "flags": {
+    "background": 11,
+    "early_end": 4,
+    "js_timeouts": 36,
+    "missing": 1,
+    "poll_gap": 11
+  },
+  "http_all": {
+    "200": 2148,
+    "404": 6,
+    "ConnectError": 1,
+    "ReadTimeout": 19
+  },
+  "http_plan": {
+    "200": 1971,
+    "ConnectError": 1,
+    "ReadTimeout": 4
+  },
+  "lane_events_all": {
+    "end": 145,
+    "failed": 6,
+    "start": 151
+  },
+  "lane_events_plan": {
+    "end": 111,
+    "start": 111
+  },
+  "logged_usd_all": 48.44215993,
+  "logged_usd_plan": 45.416796191,
+  "missing": [],
+  "notes_checked": 99,
+  "pending_files": 0,
+  "retained": 102,
+  "retained_usd": 40.245313808,
+  "scheduled": 102,
+  "starts_outside_plan": 40,
+  "study": "main",
+  "unassigned_usd": 8.196846122,
+  "unassigned_usd_plan": 5.171482383
+}

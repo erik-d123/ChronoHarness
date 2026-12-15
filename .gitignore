@@ -1,0 +1,53 @@
+# IDE-Specific and Editor Files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# AI/MCP Related Files
+CLAUDE.md
+AGENTS.md
+AGENTS.*
+.claude/
+.codex/
+.cursor/
+.serena/
+TODO*
+PLAN.md
+
+# Environment and Configuration
+.env
+.env.local
+.env.*.local
+!.env.example
+.venv/
+
+# Dependencies
+embodied/node_modules/
+npm-debug.log*
+
+# Python Specific
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local Minecraft Server Data
+mc_data/
+
+# Raw Demo Recordings & Ephemeral Scratch Runs
+results/demos/*.mp4
+results/demos/*.mov
+results/demos/preview_*.png
+results/pilot_*.jsonl
+results/live_*.jsonl
+results/demo_clips.jsonl
+
+# Debug
+*.log
+*.bak
+
+!results/pilot_diagnostics.jsonl

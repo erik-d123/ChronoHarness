@@ -1,0 +1,77 @@
+{
+  "task": "prism_relay",
+  "controller": "Scripted Mineflayer team, alternating raw and skill placements",
+  "tps": 20.01,
+  "seconds": 76.02,
+  "progress": [
+    {
+      "t": 0.001,
+      "exact": 0
+    },
+    {
+      "t": 8.015,
+      "exact": 6
+    },
+    {
+      "t": 25.018,
+      "exact": 12
+    },
+    {
+      "t": 42.019,
+      "exact": 18
+    },
+    {
+      "t": 59.016,
+      "exact": 24
+    },
+    {
+      "t": 76.019,
+      "exact": 30
+    },
+    {
+      "t": 76.025,
+      "exact": 29
+    }
+  ],
+  "reset_exact": 0,
+  "exact": 30,
+  "total": 30,
+  "by_color": {
+    "cyan": 10,
+    "yellow": 10,
+    "magenta": 10
+  },
+  "on_time": 30,
+  "rows": [
+    {
+      "y": 1,
+      "revealed_s": 0.0,
+      "sampled_s": 8.015,
+      "correct": 6
+    },
+    {
+      "y": 2,
+      "revealed_s": 17.005,
+      "sampled_s": 25.018,
+      "correct": 6
+    },
+    {
+      "y": 3,
+      "revealed_s": 34.004,
+      "sampled_s": 42.019,
+      "correct": 6
+    },
+    {
+      "y": 4,
+      "revealed_s": 51.002,
+      "sampled_s": 59.016,
+      "correct": 6
+    },
+    {
+      "y": 5,
+      "revealed_s": 68.005,
+      "sampled_s": 76.019,
+      "correct": 6
+    }
+  ]
+}

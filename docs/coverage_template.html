@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ChronoHarness · Match explorer</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#172f3b; --muted:#506975; --line:#d6e0e2; --paper:#f4f7f6;
+  --green:#006b5c; --pale:#d8f1e7; --blue:#467db9; --orange:#a33e22; --warm:#fbe9df;
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums }
+main { width:min(1312px,94%); margin:0 auto; padding:28px 0 36px }
+header,.row,.legend,nav,.summary { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+header,.row { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding-bottom:19px }
+.brand { display:flex; align-items:center; gap:12px }
+.eyebrow { color:var(--green); text-transform:uppercase; font-size:11px; font-weight:750; letter-spacing:.13em }
+h1,h2,h3,p { margin:0 }
+h1 { font-size:27px; line-height:1.2; letter-spacing:-.035em }
+h2 { font-size:23px; letter-spacing:-.025em; line-height:1.25 }
+h3,summary { font-size:15px; font-weight:680 }
+small,.note,.legend { font-size:13px; color:var(--muted); line-height:1.48 }
+.note { margin-top:7px }
+.summary { gap:22px; font-size:13px; color:var(--muted) }
+.summary b { font-size:17px; margin-right:4px; color:var(--ink) }
+button { background:#fff; padding:7px 12px; border:1px solid var(--line); border-radius:6px; font:inherit; font-size:13px; color:var(--ink); font-weight:600; cursor:pointer }
+button:hover:not(:disabled) { border-color:var(--green) }
+button:focus-visible,summary:focus-visible { outline:3px solid #225a9c; outline-offset:2px }
+button[aria-pressed=true] { color:white; border-color:var(--ink); background:var(--ink) }
+button:disabled { opacity:.5; cursor:default }
+nav { gap:7px; margin:20px 0 }
+nav button { flex:1; white-space:nowrap; padding:10px 8px }
+.grid { display:grid; grid-template-columns:minmax(388px, .83fr) minmax(0,1.55fr); gap:18px; align-items:start }
+.panel { background:white; border:1px solid var(--line); border-radius:12px; padding:22px; min-width:0 }
+.info { margin-bottom:16px }
+.switch { display:flex; gap:3px; background:var(--paper); border-radius:7px; padding:3px }
+.switch button { flex:1; border:1px solid transparent; background:transparent }
+.switch button[aria-pressed=true] { background:#fff; color:var(--green); border-color:var(--line); box-shadow:0 1px 3px #17313f0d }
+table { border-spacing:0; width:100%; text-align:left; font-size:13px }
+th { font-size:12px; color:var(--muted); font-weight:600 }
+td,th { padding:7px 6px }
+.matrix { margin-top:9px }
+.matrix th { text-align:center; padding:7px 1px }
+.matrix th:first-child { text-align:left; width:27%; padding-left:0 }
+.matrix td { padding:3px; text-align:center; width:24%; color:var(--muted) }
+.matrix td:last-child { padding-right:0 }
+.matrix button { width:100%; min-height:44px; color:var(--orange); background:var(--warm); border:2px solid transparent; font-size:16px; padding:6px 2px }
+.matrix button.red,.status.red { background:#fae3da; color:#91371e }
+.matrix button.blue,.status.blue { background:#dceafb; color:#1d548a }
+.matrix button.draw,.status.draw { background:#e8ebee; color:#354857 }
+.team-red {color:#98391e} .team-blue {color:#22588d}
+.opp {display:block; font-size:11px; font-weight:500}
+.matrix button.pass { color:var(--green); background:var(--pale) }
+.matrix button[aria-pressed=true] { border:2px solid var(--ink); box-shadow:inset 0 0 0 2px white }
+.matrix .name { color:var(--ink); font-size:14px }
+.matrix .note { margin-top:1px; font-size:11px; font-weight:400 }
+.legend { gap:7px 16px; margin:10px 0 }
+.legend span { white-space:nowrap }
+.legend i { display:inline-block; vertical-align:middle; margin-right:5px; width:11px; height:11px; border-radius:3px; background:var(--color) }
+.rule { border-top:1px solid var(--line); margin-top:17px; padding-top:15px }
+.status { font-size:13px; font-weight:650; color:var(--orange); background:var(--warm); padding:5px 10px; border-radius:5px }
+.status.pass { color:var(--green); background:var(--pale) }
+#focus .eyebrow { margin-bottom:5px }
+.result { font-size:19px; font-weight:650; margin-right:10px; white-space:nowrap }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); margin-top:12px; gap:5px }
+.stat { border-top:2px solid var(--line); padding:8px 0 3px }
+.stat b { display:block; font-size:17px; font-weight:630 }
+.stat small { display:block; font-size:12px }
+.checks { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; margin-top:10px }
+.checks.prism {grid-template-columns:repeat(5,minmax(0,1fr))}
+.check { text-align:center; font-size:12px; padding:6px 0; border-radius:5px; background:var(--paper); color:var(--muted) }
+.check.good { background:var(--pale); color:var(--green) }
+.check b { display:block; margin:3px 0; font:600 13px/1.35 ui-monospace,monospace }
+.time { font-size:11px }
+.track { display:flex; align-items:center; position:relative; margin-top:6px; gap:8px }
+.track>span { width:45px; flex:none; font-size:12px; color:var(--muted) }
+.lane { flex:1; height:25px; border-radius:3px; position:relative; overflow:hidden; background:linear-gradient(to right, #cad8db 1px, transparent 1px) 0 0/25% 100%, #f0f4f5 }
+.bar { position:absolute; top:3px; height:19px; border-radius:2px; min-width:1px }
+.query { background:var(--blue) }
+.script { background:#239979 }
+.issue { background:#cd5732 }
+.hit[aria-pressed=true] {background:transparent;border-color:transparent}
+.hit { position:absolute; height:100%; padding:0; min-width:3px; background:none; border:0; border-radius:0 }
+.hit:hover,.hit:focus-visible,.hit[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:-2px }
+.scale { display:flex; justify-content:space-between; margin:4px 0 0 53px; font-size:11px; color:var(--muted) }
+#readout { background:var(--paper); padding:9px 12px; font-size:13px; margin-top:10px; border-radius:6px }
+.readoutLine { color:var(--muted); margin-top:2px }
+.alert { margin:10px 0; font-size:13px; color:var(--orange) }
+summary { cursor:pointer }
+details[open]>summary { margin-bottom:9px }
+.scroll { overflow:auto; max-height:310px }
+.log { white-space:nowrap; font-size:12px }
+.log td,.log th { border-bottom:1px solid var(--line); padding:6px 7px; text-align:right }
+.log th { position:sticky; top:0; background:white }
+.log td:first-child,.log th:first-child { text-align:left }
+.warn { color:var(--orange) }
+.log tr.current { background:#e2f0f9 }
+footer { margin-top:16px; font-size:12px; color:var(--muted); text-align:center }
+@media(max-width:1020px) { .grid {grid-template-columns:1fr} .panel {padding:18px} .matrix button {min-height:38px} }
+@media(max-width:650px) {
+  main {width:94%;padding-top:15px} .panel {padding:14px}
+  .summary {gap:8px 16px} nav {margin:14px 0} nav button {padding:7px 5px}
+  .matrix .name {font-size:13px} .matrix th {font-size:11px} .matrix button {font-size:14px}
+  .checks {grid-template-columns:repeat(5,minmax(0,1fr))} .stats {grid-template-columns:repeat(2,1fr)}
+  .compare td,.compare th {padding:5px 2px;font-size:11px}
+  .legend {font-size:12px;gap:6px 10px} h2 {font-size:20px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="45" height="46" viewBox="0 0 44 46" aria-hidden="true">
+        <path fill="#2d9b82" d="M22 0 43 11 22 22 1 11Z"/>
+        <path fill="#006b5c" d="M1 14 20.5 24.5V46L1 35.5Z"/>
+        <path fill="#163945" d="M23.5 24.5 43 14V35.5L23.5 46Z"/>
+        <path fill="#f4f7f6" d="M22 6 31.5 11 22 16 12.5 11Z"/>
+      </svg>
+      <div><div class="eyebrow">ChronoHarness · COS 597C</div><h1>Match explorer</h1></div>
+    </div>
+    <div id="summary" class="summary"></div>
+  </header>
+  <nav aria-label="Choose a task" id="tasks"></nav>
+  <section class="grid" id="content">
+    <aside class="panel" id="matrix" aria-label="Compare harnesses"></aside>
+    <article class="panel" id="focus"></article>
+  </section>
+  <footer>Offline snapshot of audited games. Each filled cell represents one run. Prompts, programs and private notes stay out of this file.</footer>
+  <noscript>Enable JavaScript to view these local diagnostics.</noscript>
+</main>
+<script type="application/json" id="games">[]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const games=JSON.parse($("games").textContent);
+const tasks={
+  mini_bedwars:["Mini BedWars","match result","Destroy the other bed and eliminate its team. At timeout, an intact bed comes first, then surviving players and fewer deaths."],
+  tnt_cannon_duel:["TNT Cannon Duel","match result","The referee credits missing blocks in the opposing core. Twelve end the duel early. Otherwise the higher count wins at timeout."],
+  signal_sprint:["Signal Sprint","exact checks","Copy the changing five-bit display. Six exact checks out of ten pass."],
+  cipher_lock:["Cipher Lock","exact checks","Infer a fixed code from the number of matching bits. Five exact checks out of ten pass."],
+  redstone_vault:["Redstone Vault","doors","Wire four circuits. Each door needs four correct input combinations in one exam. Two doors pass."],
+  harvest_market:["Harvest Market","coins","Earn at least 12 coins and beat the scripted farmers. The premium switches crops at 60 seconds."],
+  demolition_order:["Demolition Order","blocks removed","Remove at least 65 of 130 blocks with TNT. Observed unsafe proximity or villager harm fails the team."],
+  prism_relay:["Prism Relay","correct blocks","Three builders share a 30-block wall. Each handles one color. All 30 blocks must match."],
+  freight_switch:["Freight Switch","credits","Reach one active bay at each departure. Express pays five, local pays three. Earn at least 32 credits."]
+};
+const models={Opus:"Claude 5.5",Sonnet:"Claude 5.5",Sol:"GPT 6.1",Terra:"GPT 5.6",Neon:"Gemini 4",DeepSeek:"V4.1 Flash"};
+const harnesses=["Bare","Skills","Continuous"];
+const fmt=(n,d=1)=>n==null?"—":n.toFixed(d);
+const sec=n=>n==null?"—":fmt(n,2)+" s";
+const num=n=>n==null?"—":n.toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",'"':"&quot;","'":"&#39;"}[c]));
+const sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);
+const activeTasks=Object.keys(tasks).filter(k=>games.some(g=>g.task===k));
+let active=0;
+function key(g){return [g.task,g.model,g.harness,g.attempt].join("/")}
+function pvp(g){return ["mini_bedwars","tnt_cannon_duel"].includes(g.task)}
+function consoleGame(g){return ["signal_sprint","cipher_lock"].includes(g.task)}
+function paired(g){return consoleGame(g)||["harvest_market","prism_relay"].includes(g.task)}
+function botName(id){return esc(id.replace("bot_","Bot ").replace("red_","Red ").replace("blue_","Blue "))}
+function quota(g){return g.max_requests??(consoleGame(g)?6:(pvp(g)||paired(g)?5:null))}
+function winner(g){return g.winner==="red"?"Red wins":g.winner==="blue"?"Blue wins":"Draw"}
+function legend(items){return items.map(([color,s])=>'<span><i style="--color:'+color+'"></i>'+s+'</span>').join("")}
+function stats(items){
+  return '<div class="stats">'+items.map(([label,value])=>'<div class="stat"><small>'+label+'</small><b>'+esc(value)+'</b></div>').join("")+'</div>';
+}
+// PvP counts both teams once. The paired means use the same model set in both columns.
+function comparison(g){
+  const competitive=pvp(g);
+  if(!competitive&&!paired(g))return "";
+  const group=games.filter(x=>x.task===g.task);
+  const columns=competitive?["Harness","Wins","Draws","Losses"]:["Harness","Pairs","Fresh","With notes"];
+  function record(h){
+    if(competitive){
+      const gamesPlayed=group.filter(x=>x.harness===h||x.blue_harness===h);
+      if(!gamesPlayed.length)return ["—","—","—"];
+      const wins=gamesPlayed.filter(x=>x.winner===(x.harness===h?"red":"blue")).length;
+      const draws=gamesPlayed.filter(x=>x.winner==="draw").length;
+      return [wins,draws,gamesPlayed.length-wins-draws];
+    }
+    const notes=group.filter(x=>x.harness===h&&x.attempt===2);
+    const fresh=group.filter(x=>x.harness===h&&x.attempt===1&&notes.some(y=>x.model===y.model));
+    if(!notes.length||notes.length!==fresh.length)return [0,"—","—"];
+    return [notes.length,fmt(sum(fresh,"value")/fresh.length),fmt(sum(notes,"value")/notes.length)];
+  }
+  const title=competitive?"Both sides combined":"Mean "+tasks[g.task][1]+" in complete pairs";
+  const rows=harnesses.map(h=>'<tr><td>'+h+'</td>'+record(h).map(x=>'<td>'+x+'</td>').join("")+'</tr>').join("");
+  return '<div class="rule"><h3>'+title+'</h3><table class="log compare"><thead><tr>'+
+    columns.map(c=>'<th>'+c+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function matrix(g) {
+  const competitive=pvp(g);
+  const [title,unit,rule]=tasks[g.task];
+  const rows=games.filter(x=>x.task===g.task&&x.attempt===g.attempt);
+  const modelNames=Object.keys(models).filter(m=>m!=="DeepSeek"||!["harvest_market","redstone_vault","demolition_order"].includes(g.task));
+  const switcher=paired(g)?'<div class="switch">'+["Fresh","With notes"].map((s,i)=>
+    '<button data-attempt="'+(i+1)+'" aria-pressed="'+(g.attempt===i+1)+'" '+(games.some(x=>x.task===g.task&&x.attempt===i+1)?"":"disabled")+'>'+s+'</button>').join("")+'</div>':"";
+  const body=modelNames.map(m=>{
+    const cells=harnesses.map(h=>{
+      const r=rows.find(x=>x.model===m&&x.harness===h);
+      if(!r)return '<td title="No retained match">—</td>';
+      if(competitive){
+        const vs=esc(r.blue_harness);
+        const result=r.winner==="red"?"Win":r.winner==="blue"?"Loss":"Draw";
+        const description=m+" · Red "+h+" vs Blue "+vs+" · "+winner(r);
+        return '<td><button data-game="'+games.indexOf(r)+'" class="'+esc(r.winner)+'" aria-pressed="'+(r===g)+'" title="'+description+'" aria-label="'+description+'">'+result+'<span class="opp">vs '+(vs==="Continuous"?"Cont.":vs)+'</span></button></td>';
+      }
+      const label=m+", "+h+", "+r.value+" "+unit+", "+(r.passed?"pass":"fail");
+      return '<td><button data-game="'+games.indexOf(r)+'" class="'+(r.passed?"pass":"")+'" aria-pressed="'+(r===g)+'" title="'+label+'" aria-label="'+label+'">'+r.value+'</button></td>';
+    }).join("");
+    return '<tr><th scope="row"><div class="name">'+m+'</div><div class="note">'+models[m]+'</div></th>'+cells+'</tr>';
+  }).join("");
+  const protocol=competitive?"Each model plays all three harness pairings once. The column gives the red team’s harness. The opponent plays blue. Side assignments vary across models and tasks.":
+    (paired(g)?"On the second attempt each bot gets its own note. Order and memory change together. ":"Each game starts fresh. ")+
+    (modelNames.length===5?"DeepSeek played this task in the separate 108-game study.":"");
+  const colors=competitive?[["#fae3da","Red wins"],["#dceafb","Blue wins"],["#e8ebee","Draw"]]:[["var(--pale)","Pass"],["var(--warm)","Fail"]];
+  const tally=competitive?["red","draw","blue"].map(team=>rows.filter(r=>r.winner===team).length).join(" / ")+" · red / draw / blue":rows.filter(r=>r.passed).length+" of "+rows.length+" passed";
+  return '<div class="info"><div class="eyebrow">'+(competitive?"3 vs 3":Object.keys(g.diagnostics.turns).length===1?"Solo":"Three agents")+' · '+unit+'</div><h2>'+title+'</h2><p class="note">'+rule+'</p></div>'+switcher+
+    '<table class="matrix" aria-label="'+title+', '+unit+'"><thead><tr><th>'+(competitive?"Red team":"Model")+'</th>'+harnesses.map(h=>'<th scope="col">'+h+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table>'+
+    '<div class="legend">'+legend(colors)+'<span>— No result</span></div>'+
+    '<div class="rule row"><b>'+tally+'</b><small>'+(competitive?rows.length+" games":unit+" per game")+'</small></div><p class="note">'+protocol+'</p>'+
+    comparison(g)+'<details class="rule"><summary>Harness settings</summary><p class="note">Bare gives each player Mineflayer and short scripts. Skills adds helpers, chat and a shared board. Continuous also allows background work during model requests and explains how to use it.</p></details>';
+}
+function observed(g) {
+  const d=g.diagnostics;
+  if(pvp(g)){
+    const beds=g.task==="mini_bedwars";
+    const title=beds?["Bed","Alive","Deaths"]:["Enemy core lost","Threshold"];
+    const rows=["red","blue"].map(side=>{
+      const info=d.by_team[side];
+      const metrics=beds?[d[side+"_bed_intact"]?"Intact":"Lost",d[side+"_alive"],d[side+"_deaths"]]:[d[side+"_hits"]+" / 48",d.win_threshold];
+      const name=(side==="red"?"Red · "+g.harness:"Blue · "+g.blue_harness);
+      return '<tr><td><b class="team-'+side+'">'+esc(name)+'</b></td>'+[...metrics,fmt(g["score_"+side],3),info.inference_active_windows+" / "+info.inference_windows].map(x=>'<td>'+esc(x)+'</td>').join("")+'</tr>';
+    }).join("");
+    const verdict=d.simultaneous?"Simultaneous objectives give red priority.":d.objective?"The objective ended play.":"The game reached its time limit.";
+    return '<div class="row"><h3>Team results</h3><small>'+verdict+'</small></div><div class="scroll"><table class="log"><thead><tr>'+
+      ["Team",...title,"Arena score","Active windows"].map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<p class="note">Active windows count requests with in-game activity. The arena score measures progress independently of the win, loss or draw.</p>';
+  }
+  if(d.checks){
+    const freight=g.task==="freight_switch";
+    const checks=d.checks.map(c=>{
+      const value=freight?c.credits:c.matched;
+      const foot=freight?(!c.active.length?"Off":c.active.length>1?"Multiple":c.nearby?"x="+c.active[0]:"Too far"):c.matched+"/5";
+      return '<div class="check '+(value===5?"good":"")+'"><div class="time">'+fmt(c.t)+'s</div><b>'+(freight?"+"+value:esc(c.actual))+'</b>'+esc(foot)+'</div>';
+    }).join("");
+    return '<h3>'+(freight?"Departures":"Lever checks")+'</h3><div class="checks">'+checks+'</div><p class="note">'+
+      (freight?"Credits at each departure and the selected bay. Green marks express orders.":"Each column shows the observed levers and matching bits. Only 5/5 earns a point.")+'</p>';
+  }
+  if(d.best_rows)return '<h3>Best exam by circuit</h3>'+stats(["A","A OR B","NOT A","A AND B"].map((k,i)=>[k,d.best_rows[i]+" / 4"]));
+  if(d.by_color){
+    const checks=d.rows.map(r=>'<div class="check '+(r.correct===6?"good":"")+'">Row '+r.y+'<b>'+num(r.correct)+' / 6</b><span class="time">'+fmt(r.revealed_s)+' → '+fmt(r.sampled_s)+'s</span></div>').join("");
+    return '<h3>Correct blocks by builder</h3>'+stats([...Object.entries(d.by_color).map(([k,v])=>[esc(k),v+" / 10"]),["On time",g.on_time==null?"—":g.on_time+" / 30"]])+
+      '<div class="checks prism">'+checks+'</div><p class="note">Each row shows the count about eight seconds after reveal, with reveal and sample times. Late blocks still count toward the final score.</p>';
+  }
+  if(g.task==="harvest_market")return '<h3>Final earnings</h3>'+stats([["Agent team",g.value],["Scripted team",g.blue],["Margin",g.value-g.blue],["Coin share",fmt(g.score*100)+"%"]]);
+  return '<h3>Referee observations</h3>'+stats([["Wall removed",g.value+" / 130"],["Unsafe polls",d.unsafe_ignition_polls],["Villager harmed",g.harmed?"Yes":"No"],["Evacuation",sec(d.evac_t)]]);
+}
+function status(t){
+  if(t.truncated)return "Truncated";
+  if(t.kind==="deadline")return "Deadline";
+  if(t.kind==="api")return "API error";
+  if(t.kind==="late")return "Late reply";
+  if(t.turn_ended)return "Turn ended";
+  if(t.timeout)return "Script timeout";
+  return t.ok?"OK":"Script error or cancellation";
+}
+function interval(t) {
+  const start=t.requested_at_s;
+  const reply=t.kind==="script"?Math.min(t.t,start+t.latency_s):t.t;
+  return [start,Math.max(start,reply),Math.max(reply,t.t)];
+}
+function timeline(g,turns) {
+  const duration=g.duration_s;
+  const bar=(a,b,kind)=>b>a?'<span class="bar '+kind+'" style="left:'+100*a/duration+'%;width:'+100*(b-a)/duration+'%"></span>':"";
+  const tracks=Object.keys(g.diagnostics.turns).map(bot=>{
+    const segments=turns.map((t,i)=>{
+      if(bot!==t.bot)return "";
+      const [start,reply,end]=interval(t);
+      const label=botName(t.bot)+" · turn "+t.turn+" · "+status(t)+" · "+sec(t.latency_s);
+      return bar(start,reply,t.kind==="script"?"query":"issue")+bar(reply,end,t.ok?"script":"issue")+
+        '<button class="hit" data-turn="'+i+'" style="left:'+100*start/duration+'%;width:'+100*(end-start)/duration+'%" title="'+label+'" aria-label="'+label+'"></button>';
+    }).join("");
+    return '<div class="track"><span>'+botName(bot)+'</span><div class="lane">'+segments+'</div></div>';
+  }).join("");
+  return '<h3>Request timeline</h3><div class="legend">'+legend([["var(--blue)","Model request"],["#239979","Script or setup"],["#cd5732","Error, stop or late"]])+'</div>'+tracks+
+    '<div class="scale">'+[0,.25,.5,.75,1].map(p=>'<span>'+Number(fmt(p*duration))+'s</span>').join("")+'</div>'+
+    '<div id="readout" aria-live="polite"></div><p class="note">Select a bar to inspect a turn. Time after the reply includes bridge overhead. Callbacks can continue beyond setup. Bars stop at the game boundary.</p>';
+}
+function inspect(t,i){
+  document.querySelectorAll(".hit").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.turn===i)));
+  document.querySelectorAll(".log tr[data-turn]").forEach(r=>r.classList.toggle("current",+r.dataset.turn===i));
+  const target=$("readout");
+  if(!t){target.textContent="No requests recorded.";return}
+  const latency=t.latency_s==null?"No reply":"Reply in "+sec(t.latency_s);
+  target.innerHTML='<b>'+botName(t.bot)+' · Turn '+t.turn+'</b> &nbsp; '+sec(t.requested_at_s)+' – '+sec(t.t)+' &nbsp; '+status(t)+
+    '<div class="readoutLine">'+latency+' · '+num(t.in_tokens)+' input · '+num(t.out_tokens)+' output · '+num(t.reasoning_tokens)+' reasoning tokens</div>';
+}
+function turnLog(turns){
+  return '<details class="rule"><summary>All '+turns.length+' requests</summary><div class="scroll"><table class="log"><thead><tr>'+
+    ["Bot / turn","Start (s)","Latency (s)","End (s)","Input","Output","Reasoning","Result"].map(h=>'<th>'+h+'</th>').join("")+'</tr></thead><tbody>'+
+    turns.map((t,i)=>'<tr data-turn="'+i+'" class="'+(status(t)==="OK"?"":"warn")+'">'+
+      [botName(t.bot)+" / "+t.turn,fmt(t.requested_at_s,2),fmt(t.latency_s,2),fmt(t.t,2),num(t.in_tokens),num(t.out_tokens),num(t.reasoning_tokens),status(t)].map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+
+    '</tbody></table></div><p class="note">End includes script execution or installation. A dash means the provider did not report that field.</p></details>';
+}
+function health(g){
+  const flags=g.flags.split(" ").filter(Boolean).map(x=>x.replaceAll("_"," ")).join(", ");
+  const http=Object.entries(g.diagnostics.http_status_all).map(([s,n])=>esc(s)+" × "+n).join(" · ");
+  return '<div class="rule"><h3>Run diagnostics</h3>'+
+    stats([["Deadlines",g.deadlines],["Script timeouts",g.js_timeouts],["API errors",g.api_errors],["Truncations",g.trunc]])+
+    (flags?'<p class="alert">Review flags &nbsp; '+esc(flags)+'</p>':'')+
+    '<details class="rule"><summary>Server, usage and retries</summary>'+
+    stats([["Server lane",g.lane],["Ticks / second",fmt(g.tps,2)],["Max poll gap",sec(g.poll_gap)],["Est. cost","$"+fmt(g.usd,4)],
+      ["Replies",g.replies],["Late replies",g.late],["Script errors",g.js_errors],["No script (bots)",g.missing],
+      ["Input tokens",num(g.in_tokens)],["Output tokens",num(g.out_tokens)],["Active windows",g.active_windows+" / "+g.windows],["Bots using callbacks",g.adopted]])+
+    '<p class="note">HTTP attempts for this slot including retries, restarts and any note generation<br>'+http+'</p>'+
+    '<p class="note">Cost covers reported tokens for the retained game and its notes. A deadline can occur as play ends. Script errors include cancellations. A flag alone does not invalidate a game.</p></details></div>';
+}
+function focus(g,turns){
+  const other=games.find(x=>x.model===g.model&&x.task===g.task&&x.harness===g.harness&&x.attempt!==g.attempt);
+  const pair=other?'<button data-game="'+games.indexOf(other)+'">'+(other.attempt===1?"Fresh":"With notes")+' · '+other.value+' '+tasks[g.task][1]+' ↗</button>':"";
+  const heading=pvp(g)?'<span class="team-red">'+esc(g.harness)+'</span> vs <span class="team-blue">'+esc(g.blue_harness)+'</span>':esc(g.harness);
+  const result=pvp(g)?'<span class="status '+esc(g.winner)+'">'+winner(g)+'</span>':
+    '<span class="result">'+g.value+' '+tasks[g.task][1]+'</span><span class="status '+(g.passed?"pass":"")+'">'+(g.passed?"Passed":"Failed")+'</span>';
+  const cap=quota(g);
+  const bots=Object.keys(g.diagnostics.turns).length;
+  return '<div class="row"><div><div class="eyebrow">'+tasks[g.task][0]+' · '+(g.prior?"With notes":"Fresh")+'</div><h2>'+esc(g.model)+' · '+heading+'</h2></div><div>'+result+'</div></div>'+
+    '<div class="row note"><span>'+esc(g.model_id)+(g.prior?" · "+g.note_words+" words in "+(g.recipients||bots)+(bots===1?" note":" notes"):"")+'</span>'+pair+'</div>'+
+    stats([["Game length",sec(g.duration_s)],pvp(g)?["Red match points",fmt(g.score)]:["Score",fmt(g.score,3)],["Median reply",sec(g.median_reply_s)],["Requests",turns.length+(cap?" / "+cap*bots:"")]])+
+    '<section class="rule">'+observed(g)+'</section><section class="rule">'+timeline(g,turns)+'</section>'+turnLog(turns)+health(g);
+}
+let turns=[];
+function select(i) {
+  active=i;
+  const g=games[i];
+  turns=Object.entries(g.diagnostics.turns).flatMap(([bot,history])=>history.map(t=>({...t,bot}))).sort((a,b)=>a.requested_at_s-b.requested_at_s);
+  $("tasks").innerHTML=activeTasks.map(k=>'<button data-task="'+k+'" aria-pressed="'+(g.task===k)+'">'+tasks[k][0]+'</button>').join("");
+  $("matrix").innerHTML=matrix(g);
+  $("focus").innerHTML=focus(g,turns);
+  inspect(turns[0],0);
+  history.replaceState(null,"","#"+key(g));
+}
+function change(candidates){
+  const g=games[active];
+  const best=candidates.find(x=>x.model===g.model&&x.harness===g.harness&&x.attempt===g.attempt)||
+    candidates.find(x=>x.model===g.model&&x.harness===g.harness)||candidates.find(x=>x.model===g.model)||candidates[0];
+  if(best)select(games.indexOf(best));
+}
+document.addEventListener("click",e=>{
+  const element=e.target.closest("[data-task],[data-attempt],[data-game],[data-turn]");
+  if(!element)return;
+  const d=element.dataset;
+  if(d.turn!=null){inspect(turns[+d.turn],+d.turn);return}
+  if(d.task)change(games.filter(g=>g.task===d.task));
+  if(d.attempt)change(games.filter(g=>g.task===games[active].task&&g.attempt===+d.attempt));
+  if(d.game!=null)select(+d.game);
+  if(e.detail===0){
+    const region=d.task?"#tasks":d.attempt?"#matrix .switch":"#matrix table";
+    document.querySelector(region+" [aria-pressed=true]")?.focus();
+  }else if(d.game!=null&&matchMedia("(max-width:1020px)").matches){
+    $("focus").scrollIntoView();
+  }
+});
+if(games.length){
+  $("summary").innerHTML=[["games",games.length],["tasks",activeTasks.length],["models",new Set(games.map(x=>x.model)).size],
+    ["replies",sum(games,"replies")],["truncations",sum(games,"trunc")]].map(([name,n])=>'<span><b>'+num(n)+'</b>'+name+'</span>').join("");
+  select(Math.max(0,games.findIndex(g=>key(g)===location.hash.slice(1))));
+}else{
+  $("content").innerHTML="<p>No retained games in this snapshot.</p>";
+}
+</script>
+</body>
+</html>
