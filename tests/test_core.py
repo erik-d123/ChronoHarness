@@ -93,4 +93,3 @@ def test_json_extractor_and_python_repl() -> None:
     assert obj["blocks"][0]["block"] == "stone"
     out = run_python_scratchpad("print(round(0.4 * 42, 1))")
     assert out == "16.8"
-

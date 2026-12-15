@@ -113,4 +113,3 @@ def render_frame(rows, times, sec):
     d.text((29, 454), "Circles = bots     Squares = beds     Paths show the last 3 seconds", fill=INK, font=SMALL)
     d.text((29, 475), "Opening terrain shown. Bots outside the playing area are hidden.", fill=MUTED, font=SMALL)
     return im
-
