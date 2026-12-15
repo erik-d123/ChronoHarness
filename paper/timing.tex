@@ -1,32 +1,36 @@
 \section{What happens while the model is thinking?}
-\begin{multicols}{2}
+\begin{multicols}{2}\raggedcolumns
 \noindent The full harness changes the prompt, tools and lifetime of a program together. To isolate scheduling, we use an earlier set of 48 games. Both teams had the same model, system prompt, tools and five requests per bot. Each could register a function for the runtime to call up to ten times a second.
 
-During a bot's model request, \textbf{Live} kept starting these callbacks. \textbf{Wait} skipped new starts. Work already underway, background tasks, pathfinding and event listeners could continue on either side. In Figure~3, Wait 1 missed 239 scheduled calls during its second request.
+During inference, \textbf{Live} kept starting these callbacks. \textbf{Wait} skipped new starts. Work already underway, background tasks, pathfinding and event listeners could continue on either side. Wait 1 skipped 239 callbacks in a single request (Figure~3).
 
-We paired games and reversed the assignment of Live and Wait to map sides. We randomized the first assignment and shuffled the pairs. For each model and task, we calculated the mean points for Live, then reversed the assignments in every possible subset of pairs to obtain a two-sided exact test. Terra on BedWars was the primary comparison. We planned the Sol replication after seeing some Terra results.
+\columnbreak
+\noindent We paired games and reversed the assignment of Live and Wait to map sides. We randomized which side ran Live first and shuffled the pairs. For each model and task, we calculated the mean points for Live, then reversed the assignments in every possible subset of pairs to obtain a two-sided exact test. Terra on BedWars was the primary comparison. We planned the Sol replication after seeing some Terra results.
 \end{multicols}
 \medskip
 \noindent\makebox[\linewidth][c]{\traceplot}
 \captext{Figure 3}{First GPT-6.2 Sol BedWars game. Each bar spans one request for a new program. \textcolor{teal}{Teal} marks a request with a callback start, \textcolor{rust}{orange} a skipped start and gray a request with neither. White gaps separate requests. The referee's final observation was at 61.4 seconds.}
 \bigskip
-\captext{Table 1}{Live results in paired games. Points give a win one and a draw half. The final column counts requests on either side with at least one timer due, divided by all recorded requests. Each model played eight pairs in BedWars and four in Cannon Duel.}
+\captext{Table 1}{Live results in paired games. A win earns one point and a draw earns half. The final column counts requests on either side with at least one timer due, divided by all recorded requests. Each model played eight pairs in BedWars and four in Cannon Duel.}
 \smallskip
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
 \toprule Task & Model & Wins / draws / losses & Mean points & Exact $p$ & Timer due\\\midrule
 \timingrows\bottomrule
 \end{tabular*}
 \bigskip
-\begin{multicols}{2}
+\begin{multicols}{2}\raggedcolumns
 \lead{How often could the change matter?}A callback came due during 280 of 513 observed BedWars requests and 14 of 321 Cannon Duel requests. In Cannon Duel, all 96 bot histories mentioned background tasks, which ran under both conditions. Only 15 mentioned the managed timer. A call in the code can sit in an unused branch, so we counted actual callback starts and skips separately.
 
-The Cannon Duel results tell us little about what would happen if both teams used timers throughout. We kept every game because assignment itself could change whether a team used a timer.
+We kept games without timer activity in the analysis since the assignment could itself affect timer use. This estimates the effect of making callbacks available to a team, including teams that rarely schedule them.
 
-\lead{Did Live simply start sooner?}In BedWars, Live won 22 of 22 games when it installed code first and eight of ten when Wait did. To remove this head start, we replayed four matchups using fixed programs from winning teams. Both sides started together. One side skipped callbacks for 12 seconds out of every 19. The other side won 15 of 16 games. This checks a specific set of programs under a simulated delay.
+\lead{Did Live simply start sooner?}In BedWars, Live won 22 of 22 games when it installed code first and eight of ten when Wait did. To remove this head start, we replayed four matchups using fixed programs from winning teams. Both sides started together. One side skipped callbacks for 12 seconds out of every 19. The other side won 15 of 16 games. This comparison holds the opening programs fixed and simulates the delay.
 
-\lead{What went wrong in the timing study?}The original referee could count malformed block reads as missing blocks. Two Terra Cannon Duels overlapped a clock fault. Excluding them leaves two wins, one draw and three losses for Live. We also lack one request window. Later tests cannot recover those observations.
+\columnbreak
+\lead{Timing study limitations.}The original referee could count malformed block reads as missing blocks. Two Terra Cannon Duels overlapped a clock fault. Excluding them leaves two wins, one draw and three losses for Live. One request window is missing. Later tests cannot recover those observations.
 
-\lead{What went wrong in the six-model study?}Nine BedWars attempts lost referee reads across six pairings. Repeated skill calls could stall the shared Node process. We also observed heap exhaustion. We replayed the assignments with fewer servers and, for the last three, made the process yield after bursts of 32 asynchronous skill calls.
+\lead{Replayed games.}Nine BedWars attempts lost referee reads across six pairings. Repeated skill calls could stall the shared Node process. We also observed heap exhaustion. We replayed the assignments with fewer servers and, for the last three, made the process yield after bursts of 32 asynchronous skill calls.
 
 Replaying failed runs could favor agents that cause stalls. After dropping all six pairings, Continuous still won seven of seven BedWars games. Dropping games with referee gaps over 3.5 seconds as well leaves six wins in six games. In Cannon Duel the same gap filter removes seven games. Bare still leads with five wins in eight appearances.
+
+Across the 102 retained games we logged 1,702 replies, four request deadline errors and 71 script timeouts. We saw no reported truncations or HTTP 429s. The longest referee gap was 14.7 seconds.
 \end{multicols}

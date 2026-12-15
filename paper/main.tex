@@ -26,7 +26,7 @@ pdftitle={ChronoHarness: Acting During Inference in Minecraft},pdfauthor={Erik D
 \newcommand{\panel}[2]{\begin{minipage}{.482\linewidth}
 \centering\textbf{#1}\par\smallskip
 \small\setlength{\tabcolsep}{3.6pt}\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}l*{3}{>{\centering\arraybackslash}p{40pt}}@{}}
+\begin{tabular}{@{}l*{3}{>{\centering\arraybackslash}p{41pt}}}
 \toprule Model & Bare & Skills & Cont.\\\midrule #2\bottomrule
 \end{tabular}\end{minipage}}
 \newcommand{\seqdata}[3]{#1\,/\,#2\,/\,#3}
@@ -44,17 +44,18 @@ Princeton University\\[2pt]
 \end{center}
 \vspace{-6pt}\begin{quote}
 \centerline{\textbf{Abstract}}\smallskip
-\noindent A Minecraft agent can lose its bed while it waits for a model response. If the agent has already written a program to defend the bed, should that program keep running? We test three ways of running agent code across six models and four tasks. In Mini BedWars, the team with persistent code won all 12 of its games. In a separate experiment we changed only whether the runtime could start a scheduled function during inference. The enabled team won 30 of 32 BedWars games and 4 of 16 Cannon Duels. Only 14 of 321 observed requests in Cannon Duel had a scheduled function due. We also let agents write notes for their next game. In a controlled farming task, teams assigned notes started 21.8 coins behind and finished 10 coins behind. With six sequences per condition, we cannot tell how much of that recovery came from the notes.
+\noindent We ran 102 Minecraft games across four tasks and six models to test whether agents benefit from a shared set of skills, code that runs between model calls, or notes from a previous game. With persistent code, teams won all 12 of their Mini BedWars games but only four of 12 TNT Cannon Duels. We then analyzed 48 games in which we varied only whether scheduled functions could start during inference. Teams with this option won 30 of 32 BedWars games and four of 16 Cannon Duels. A function was due during 280 of 513 BedWars requests compared with 14 of 321 Cannon requests. In a separate farming experiment, teams assigned notes trailed by 21.8 coins before receiving advice and by ten coins afterward. With six sequences per condition, the effect of notes remains unclear.
 \end{quote}\vspace{-4pt}
 \begin{multicols}{2}\raggedcolumns
 \section{Introduction}
-In one BedWars game, an agent asked for a new program 35.9 seconds into the match. The response arrived at 60.1 seconds. In the meantime, the other team broke its bed. Its teammates could no longer respawn.
+In Mini BedWars, a team can respawn as long as its bed is intact. In one game, a bot asked for a new program at 35.9 seconds. The other team broke its bed at 57.8 seconds. The program arrived at 60.1 seconds.
 
-We wanted to know what an agent should keep between decisions. Within a game, it could keep running code that reacts to changes in the world. Across games, it could keep a short account of what went wrong. We test these separately since a written reminder cannot help a bot respond mid-turn.
+The bot already had a program. What if we let it keep reacting while the model wrote the next one? We tested this by changing when the same runtime could call an agent's code. We also asked what agents could carry over to a second game if we reset their code but let them write themselves a note.
 
-KradleBench~\cite{kradle} compares models playing real-time games. We hold the model fixed within each matchup and vary the software around it. Voyager~\cite{voyager} builds a library of skills in Minecraft. We supply fixed skills and measure what changes when agents can schedule their own code. For memory, we adapt the written feedback in Reflexion~\cite{reflexion} to teams of three.
+KradleBench~\cite{kradle} inspired the real-time tasks. We hold the model fixed within each matchup and vary the harness. Voyager~\cite{voyager} learns a library of skills in Minecraft. We provide fixed skills and let bots schedule their own code. For memory, we adapt Reflexion~\cite{reflexion} to teams of three.
+\columnbreak
 \section{Agent interface}
-The Minecraft Java 1.21.4 server runs continuously. Each agent sees its position, inventory, nearby entities and task information as text. It returns JavaScript that controls one player through Mineflayer. A separate referee checks the world and scores the team. Figure~1 shows the human spectator view.
+The harness connects a language model to a player on a Minecraft Java 1.21.4 server. The game continues while the model responds. Each agent sees its position, inventory, nearby entities and task information as text. It returns JavaScript that controls one player through Mineflayer. A separate referee checks the world and scores the team. Figure~1 shows the human spectator view.
 
 \lead{Bare}Each bot has the Mineflayer API, private state and up to 12 seconds to run each foreground script.
 
@@ -63,7 +64,7 @@ The Minecraft Java 1.21.4 server runs continuously. Each agent sees its position
 \lead{Continuous}We add persistent callbacks, background tasks and instructions for using them. The bot can keep reacting while it requests a revision.
 \end{multicols}
 \medskip
-\noindent\photo{mini_bedwars}{156bp 182bp 156bp 134bp}{(a) Mini BedWars, 120\,s}{Cross the gap, destroy the other team's bed to prevent respawns and eliminate its three players.}\hfill
+\noindent\photo{mini_bedwars}{156bp 164bp 156bp 152bp}{(a) Mini BedWars, 120\,s}{Cross the gap, destroy the other team's bed to prevent respawns and eliminate its three players.}\hfill
 \photo{tnt_cannon_duel}{166bp 144bp 166bp 177bp}{(b) TNT Cannon Duel, 130\,s}{Damage the opposing wool core across the lava. The referee checks for 12 missing blocks out of 48.}
 \par\medskip
 \noindent\photo{market}{0bp 123bp 0bp 189bp}{(c) Harvest Market, 120\,s}{Harvest crops and sell them at the stalls. Beat three scripted farmers as prices change after one minute.}\hfill

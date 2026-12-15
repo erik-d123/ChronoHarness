@@ -1,5 +1,7 @@
 # ChronoHarness
 
+[Read the four-page paper](paper/ChronoHarness.pdf) · [Edit the LaTeX](paper/main.tex)
+
 **When does it help to let a Minecraft agent keep acting while its model thinks?**
 
 Erik Dyer and Ammaar Alam · [Princeton COS 597C, AI Agents](https://princeton-nlp.github.io/ai-agents/) · Fall 2026

@@ -1,8 +1,9 @@
 \section{Can a team use advice from its last game?}
 \begin{multicols}{2}
-\noindent After each cooperative game we reset the arena, team board and programs. Each bot used an extra call to review its transcript and the team result. We asked for up to 150 words of private advice. We kept all 99 notes intact, including 42 longer ones, and verified their hashes against what the next game received.
+\noindent After each cooperative game we reset the arena, team board and programs. Each bot used an extra call to review its transcript and the team result. We asked for up to 150 words of private advice. We verified all 99 notes by hash and kept the 42 longer notes intact.
 
-Market earnings rose in eight of 15 pairs. Prism scores rose in three of 18. Every retry had a note, so these differences mix advice and attempt order. Prism also had little room for improvement. Twelve of 18 first attempts already scored 30.
+\columnbreak
+\noindent Market earnings rose in eight of 15 pairs. Prism scores rose in three of 18. Every retry included advice, so we cannot separate its effect from playing twice. Prism also had little room for improvement. Twelve of 18 first attempts already scored 30.
 \end{multicols}
 \captext{Table 2}{Fresh game $\rightarrow$ retry with private advice. Bold scores beat the scripted opponent in Market or complete the mosaic in Prism. Each arrow represents one team playing twice.}
 \smallskip
@@ -33,14 +34,15 @@ Overall mean &\multicolumn{3}{c}{220.9 $\rightarrow$ 228.5}&\multicolumn{3}{c}{2
 \end{tabular*}\par}\smallskip
 
 \begin{multicols}{2}
-\lead{The groups started 21.83 coins apart}Before receiving advice, the lessons group averaged 200.33 coins and the fresh group averaged 222.17. Later they averaged 213.25 and 223.25. Comparing later scores puts lessons ten coins behind. Comparing changes from the first game puts lessons 11.83 coins ahead. With six sequences per group and correlated retries, we cannot separate a benefit from ordinary variation between games.
+\lead{Did the notes help?}The teams assigned notes averaged 200.33 coins in game one, compared with 222.17 for teams that stayed fresh. In games two and three, the same groups averaged 213.25 and 223.25 coins. The gap narrowed from 21.83 to 10 coins. The group with notes earned ten fewer coins but improved by 11.83 more. We only ran six sequences per group, and the two retries in each sequence are related.
 
 Five attempts lost bridge data and required replays. We moved the final nine games to isolated servers. Median response time rose from 1.41 to 1.99 seconds as the mix of conditions also changed. Across 2,090 retained replies we saw no reported truncations. We logged 28 deadline errors and 87 script timeouts.
 
+\columnbreak
 \section{Discussion}
-In BedWars, allowing callbacks helped even when we simulated delays with fixed programs. In Cannon Duel, bots rarely scheduled the kind of work we paused. A useful first check for this type of experiment is to count how often the intervention could change an action.
+In BedWars, Live won 30 of 32 games, and a timer came due during 55\% of observed requests. In Cannon Duel, Live won four of 16, but only 4\% of requests had a timer due. The second result tells us little about how useful timers would be if both teams relied on them.
 
-The six-model comparison had 1,702 replies, no reported truncations or HTTP 429s, four deadline errors and 71 foreground script timeouts. The longest referee gap was 14.7 seconds. We tested one map per task. To measure whether advice transfers, we would randomize note delivery after a common first game and vary the layout on retry.
+We tested one map per task. To measure whether advice transfers, we would randomize note delivery after a common first game and vary the layout on retry.
 
 \input{sources}
 \end{multicols}
