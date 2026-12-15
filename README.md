@@ -6,7 +6,7 @@ Erik Dyer and Ammaar Alam · [Princeton COS 597C, AI Agents](https://princeton-n
 
 A team of three agents gets structured state from Mineflayer and writes JavaScript while a vanilla Java 1.21.4 server keeps running. The harness can let a bot start new callbacks during inference. We also test whether each agent can reuse a private lesson from its last match after the arena resets. The live multi-agent design draws inspiration from [KradleBench](https://www.kradle.ai/). These maps, referees and results are specific to ChronoHarness.
 
-[Paper source](paper/main.tex) · [Build instructions](paper/README.md) · [Live protocol](docs/coverage.md) · [Results](results/coverage.csv) · [Memory study](docs/study108.md)
+[Paper source](paper/main.tex) · [Build instructions](paper/README.md) · [Task catalog](docs/tasks.md) · [Live protocol](docs/coverage.md) · [Results](results/coverage.csv) · [Memory study](docs/study108.md)
 
 ## Experiments
 
