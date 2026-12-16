@@ -44,15 +44,15 @@ Princeton University\\[2pt]
 \end{center}
 \vspace{-6pt}\begin{quote}
 \centerline{\textbf{Abstract}}\smallskip
-\noindent We ran 102 Minecraft games across four tasks and six models to test whether agents benefit from a shared set of skills, code that runs between model calls, or notes from a previous game. With persistent code, teams won all 12 of their Mini BedWars games but only four of 12 TNT Cannon Duels. We then analyzed 48 games in which we varied only whether scheduled functions could start during inference. Teams with this option won 30 of 32 BedWars games and four of 16 Cannon Duels. A function was due during 280 of 513 BedWars requests compared with 14 of 321 Cannon requests. In a separate farming experiment, teams assigned notes trailed by 21.8 coins before receiving advice and by ten coins afterward. With six sequences per condition, the effect of notes remains unclear.
+\noindent A Minecraft bot can lose its bed while it waits for a language model to tell it what to do next. We tested whether bots played better when their existing code could react during that wait. Across 102 games, we compared three harnesses with six models. The harness that let code keep running won all 12 of its Mini BedWars games, but it also changed the tools and instructions available to each bot. In 48 separate games, we varied only whether a bot could start a scheduled function while waiting for a reply. Teams that could do so won 30 of 32 BedWars games and four of 16 TNT Cannon Duels. Those functions rarely came due in Cannon Duel. In a separate Harvest Market experiment, teams that received notes from their previous game narrowed an initial deficit. With six sequences per group, we could not tell whether the notes helped.
 \end{quote}\vspace{-4pt}
 \begin{multicols}{2}\raggedcolumns
 \section{Introduction}
-In Mini BedWars, a team can respawn as long as its bed is intact. In one game, a bot asked for a new program at 35.9 seconds. The other team broke its bed at 57.8 seconds. The program arrived at 60.1 seconds.
+In Mini BedWars, players can respawn as long as their team's bed survives. At 35.9 seconds into one game, a bot asked the model for a new program. Its existing program checked for nearby opponents, but the harness skipped that check while the request was pending. The opposing team broke the bed at 57.8 seconds. The new program arrived at 60.1 seconds (Figure~3).
 
-The bot already had a program. What if we let it keep reacting while the model wrote the next one? We tested this by changing when the same runtime could call an agent's code. We also asked what agents could carry over to a second game if we reset their code but let them write themselves a note.
+We tested whether letting that code run during a model call helped teams win. We also asked whether a bot could use what it learned in one game to play the next. Between games, we erased the programs but let each bot keep a private note.
 
-KradleBench~\cite{kradle} inspired the real-time tasks. We hold the model fixed within each matchup and vary the harness. Voyager~\cite{voyager} learns a library of skills in Minecraft. We provide fixed skills and let bots schedule their own code. For memory, we adapt Reflexion~\cite{reflexion} to teams of three.
+KradleBench~\cite{kradle} inspired our real-time tasks. Voyager~\cite{voyager} learns a library of skills in Minecraft. We supplied fixed skills and let bots schedule their own code. We adapted Reflexion~\cite{reflexion} by asking each bot to review its own actions alongside the team's result before writing its note.
 \columnbreak
 \section{Agent interface}
 The harness connects a language model to a player on a Minecraft Java 1.21.4 server. The game continues while the model responds. Each agent sees its position, inventory, nearby entities and task information as text. It returns JavaScript that controls one player through Mineflayer. A separate referee checks the world and scores the team. Figure~1 shows the human spectator view.
@@ -61,7 +61,7 @@ The harness connects a language model to a player on a Minecraft Java 1.21.4 ser
 
 \lead{Skills}We add team chat, a shared board and functions for common actions such as moving and placing blocks.
 
-\lead{Continuous}We add persistent callbacks, background tasks and instructions for using them. The bot can keep reacting while it requests a revision.
+\lead{Continuous}We add background tasks and show bots how to schedule functions called callbacks. These functions can keep running while the bot waits for a reply.
 \end{multicols}
 \medskip
 \noindent\photo{mini_bedwars}{156bp 164bp 156bp 152bp}{(a) Mini BedWars, 120\,s}{Cross the gap, destroy the other team's bed to prevent respawns and eliminate its three players.}\hfill

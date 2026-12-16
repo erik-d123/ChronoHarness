@@ -1,13 +1,13 @@
 \section{Comparing three harnesses across six models}
 \begin{multicols}{2}\raggedcolumns
-\noindent We ran 102 games. For each competitive task, we matched each model against itself under all three harness pairings. Each harness played once on each side against two different opponents. This gives 18 games per task. A game counts once even though six bots played it.
+\noindent In the 102-game comparison, each team had three bots using the same model. Each bot could call the model up to five times during play. On each competitive task, we matched each model against itself under all three harness pairings, for 18 games per task.
 
-On the cooperative tasks, each team played twice, first without advice and then with a private note per bot.
+Each harness played once on each side per model, against a different opponent each time. We cannot separate the effects of opponent and starting side within a model.
 
 \columnbreak
-\noindent We ran 36 Prism games and 30 Market games. We already had a DeepSeek Market experiment with a different request budget, so we report it separately in Section~6.
+\noindent In Prism Relay (36 games) and Harvest Market (30 games), each team played twice with the same model and harness. Each bot received its own note from the first game before the second. We report DeepSeek's Market games separately because they had no five-call limit (Section~6).
 
-Each bot could make five gameplay requests. We requested low reasoning effort for Sol, Neon and DeepSeek and used provider defaults otherwise. We set no output token cap. Our providers offered GPT-5.6 Terra for this run. The earlier timing study used GPT-6.1 Terra and GPT-6.2 Sol.
+We used GPT-5.6 Terra and GPT-6.1 Sol here and GPT-6.1 Terra and GPT-6.2 Sol in the timing study. We requested low reasoning effort for Sol, Neon, and DeepSeek and used provider defaults otherwise. We set no output token cap.
 \end{multicols}
 \medskip
 \noindent\panel{(a) Mini BedWars \enspace$\cdot$\enspace points out of 2}{\beds}\hfill
@@ -23,12 +23,12 @@ Each bot could make five gameplay requests. We requested low reasoning effort fo
 
 \lead{TNT Cannon Duel}Bare won seven games, drew one and lost four. Continuous and Skills each won four, with three and two draws, respectively. The referee counts missing core blocks regardless of who removed them. We cannot infer from the score alone how the damage occurred.
 
-\lead{Harvest Market}Skills averaged 246.8 coins on the first attempt, ahead of Continuous at 213.8 and Bare at 202.2. Sol earned just 138 coins with Bare, below the scripted team's 144. With Continuous it earned all 270. All three bots installed their final programs by 53.7 seconds and earned 135 coins after prices changed.
+\lead{Harvest Market}Skills averaged 246.8 coins on the first attempt, ahead of Continuous at 213.8 and Bare at 202.2. Sol earned 138 coins with Bare, below the scripted team's 144. With Continuous, all three bots had installed their final programs by 53.7 seconds. The team earned half its 270 coins after prices changed at 60 seconds.
 
 \columnbreak
 \lead{Prism Relay}We checked each row eight seconds after it appeared and counted the correct tiles again at the end. Skills led at the early checks with 23.3 tiles on average. Continuous averaged 19.7 at those checks and 28.0 at the end, the highest final score. Opus, Sonnet and Neon each finished the first build perfectly under all three harnesses.
 
-\lead{What does a five-call budget buy?}In 179 of 414 bot runs, the fifth turn ended with at least ten seconds left. On Terra's Bare retry, the yellow builder finished its fifth turn before the fourth row appeared. The team scored 24 instead of 30. A persistent program can still act after the last call. This makes it hard to tell how much of the advantage comes from acting during inference versus acting after the final reply.
+\lead{The five-call limit}In 179 of 414 bot runs, at least ten seconds remained when the fifth turn ended. On Terra's second Prism attempt with Bare, the yellow builder finished its last turn before the fourth row appeared. The team placed 24 tiles correctly, down from 30.
 
-Each pairing ran once per model, so we cannot separate the effect of the opponent from the effect of starting side.
+Continuous could keep acting both while the model was responding and after the last reply. The 102 games alone cannot tell us how much each period contributed to the BedWars wins.
 \end{multicols}

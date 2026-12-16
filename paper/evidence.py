@@ -16,6 +16,7 @@ def timing(summary):
     for task, label in (("mini_bedwars", "Mini BedWars"), ("tnt_cannon_duel", "Cannon Duel")):
         if task != "mini_bedwars":
             yield r"\addlinespace[3pt]"
+        games_by_team_count = [0, 0, 0]
         for study in ("callbacks", "replication"):
             cohort = summary[study]
             row = cohort["arenas"][task]
@@ -31,11 +32,15 @@ def timing(summary):
             for g in games:
                 _, block, side = g["assignment"]
                 pairs.setdefault(block, []).append((side, 0.5 if g["winner"] == "draw" else int(g["winner"] == side)))
-                for history in g["inference_windows"].values():
+                teams_due = set()
+                for bot, history in g["inference_windows"].items():
                     for w in history:
                         total += 1
                         end = min(w["end_ms"] or g["endpoint_ms"], g["endpoint_ms"])
-                        eligible += any(w["start_ms"] <= t <= end for t, _ in w["events"])
+                        if any(w["start_ms"] <= t <= end for t, _ in w["events"]):
+                            eligible += 1
+                            teams_due.add(bot.split("_")[0])
+                games_by_team_count[len(teams_due)] += 1
             assert all(sorted(s for s, _ in pair) == ["blue", "red"] for pair in pairs.values())
             scores = [v for pair in pairs.values() for _, v in pair]
             assert [scores.count(v) for v in (1, 0.5, 0)] == wdl and mean(scores) == row["mean_points"]
@@ -52,6 +57,7 @@ def timing(summary):
                 f"{label} & {model} & {record} & {row['mean_points']:.3f} & {row['randomization_p']:.3f} "
                 f"& {windows[0]} / {windows[1]} " + r"\\"
             )
+        assert games_by_team_count == ([0, 0, 32] if task == "mini_bedwars" else [7, 7, 2])
 
 
 def trace():

@@ -1,11 +1,11 @@
-\section{Can a team use advice from its last game?}
+\section{Private notes between games}
 \begin{multicols}{2}
-\noindent After each cooperative game we reset the arena, team board and programs. Each bot used an extra call to review its transcript and the team result. We asked for up to 150 words of private advice. We verified all 99 notes by hash and kept the 42 longer notes intact.
+\noindent After the first game, each bot used one extra model call to write a private note. We reset the arena, team board, and programs. We kept all 99 notes intact, including 42 that exceeded the requested 150 words.
 
 \columnbreak
-\noindent Market earnings rose in eight of 15 pairs. Prism scores rose in three of 18. Every retry included advice, so we cannot separate its effect from playing twice. Prism also had little room for improvement. Twelve of 18 first attempts already scored 30.
+\noindent Scores rose in eight of 15 Market pairs and three of 18 Prism pairs. Twelve of 18 Prism teams scored 30 on the first attempt. Every retry included notes, so we cannot separate their effect from playing twice.
 \end{multicols}
-\captext{Table 2}{Fresh game $\rightarrow$ retry with private advice. Bold scores beat the scripted opponent in Market or complete the mosaic in Prism. Each arrow represents one team playing twice.}
+\captext{Table 2}{First game $\rightarrow$ retry with notes. Bold scores beat the scripted farmers or complete the mosaic.}
 \smallskip
 {\small\setlength{\tabcolsep}{3pt}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}
@@ -17,32 +17,32 @@ Model&Bare&Skills&Continuous&Bare&Skills&Continuous\\\midrule
 Overall mean &\multicolumn{3}{c}{220.9 $\rightarrow$ 228.5}&\multicolumn{3}{c}{26.9 $\rightarrow$ 24.4}\\\bottomrule
 \end{tabular*}\par}\smallskip
 \begin{multicols}{2}
-\lead{What counts as wrong wool?}Sonnet with Bare fell from 30 tiles to four. Its cyan builder's note recommended removing “wrong wool.” On retry its first two scripts targeted any non-cyan wool, including correct yellow and magenta tiles. It corrected the check on turn three. By then both teammates had exhausted their wool. All four correct tiles were cyan. The logs show what the scripts targeted, but they do not identify who removed each tile.
+\lead{Wrong wool}Sonnet with Bare fell from 30 tiles to four. Its cyan builder's note recommended removing “wrong wool.” On retry its first two scripts targeted any non-cyan wool, including correct yellow and magenta tiles. It corrected the check on turn three. By then both teammates had exhausted their wool. All four correct tiles were cyan. The logs show what the scripts targeted, but they do not identify who removed each tile.
 
-\lead{A fresh control}In a separate experiment, we ran 36 Harvest Market games with DeepSeek V4.1 Flash 1017 at low effort. We kept the 120-second deadline with no client cap on requests or output tokens. For each harness we ran two three-game sequences per condition. Both groups started blank. One stayed fresh throughout. In the other, each bot received only its latest note. We verified all 36 deliveries. Every team beat the scripted farmers, so we compare earnings.
+\lead{Harvest Market without a call limit}We ran 36 games with DeepSeek V4.1 Flash 1017 at low effort. We kept the 120-second deadline but set no call or output token limit. Each group played two three-game sequences per harness. One group never received notes. In games two and three, each bot in the other group received its own note from the previous game. Every team beat the scripted farmers, so we compare earnings.
 \end{multicols}
-\captext{Table 3}{DeepSeek Market scores in coins. Each sequence lists games 1 / 2 / 3. Later averages games two and three across both sequences. The difference subtracts the fresh mean from the lessons mean for those later games.}
+\captext{Table 3}{Market earnings in game order. Difference is mean coins with notes minus mean coins without notes in games 2 and 3.}
 \smallskip
 {\small\setlength{\tabcolsep}{2pt}
 \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccrccrr@{}}
 \toprule
-& \multicolumn{3}{c}{\textbf{Fresh every game}} & \multicolumn{3}{c}{\textbf{\textcolor{black}{Lessons after game one}}} & \\
+& \multicolumn{3}{c}{\textbf{No notes}} & \multicolumn{3}{c}{\textbf{Notes after game 1}} & \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-\textbf{Harness}&Seq. 1&Seq. 2&\textbf{Later}&Seq. 1&Seq. 2&\textbf{Later}&\textbf{Difference}\\\midrule
+\textbf{Harness}&Seq. 1&Seq. 2&\textbf{Mean, games 2--3}&Seq. 1&Seq. 2&\textbf{Mean, games 2--3}&\textbf{Difference}\\\midrule
 \memoryrows
 \bottomrule
 \end{tabular*}\par}\smallskip
 
 \begin{multicols}{2}
-\lead{Did the notes help?}The teams assigned notes averaged 200.33 coins in game one, compared with 222.17 for teams that stayed fresh. In games two and three, the same groups averaged 213.25 and 223.25 coins. The gap narrowed from 21.83 to 10 coins. The group with notes earned ten fewer coins but improved by 11.83 more. We only ran six sequences per group, and the two retries in each sequence are related.
+\noindent Teams assigned notes trailed by 21.83 coins before receiving any advice. They still earned 10 fewer coins per game on average in games two and three. Relative to game one, they improved by 11.83 coins more than teams without notes. With six independent sequences per group, we cannot tell how much of that recovery came from the notes.
 
-Five attempts lost bridge data and required replays. We moved the final nine games to isolated servers. Median response time rose from 1.41 to 1.99 seconds as the mix of conditions also changed. Across 2,090 retained replies we saw no reported truncations. We logged 28 deadline errors and 87 script timeouts.
+We discarded five attempts after the bot server lost data and reran the affected games. We moved the final nine games to isolated servers. Median response time rose from 1.41 to 1.99 seconds, but the mix of harnesses and note assignments also changed.
 
 \columnbreak
 \section{Discussion}
-In BedWars, Live won 30 of 32 games, and a timer came due during 55\% of observed requests. In Cannon Duel, Live won four of 16, but only 4\% of requests had a timer due. The second result tells us little about how useful timers would be if both teams relied on them.
+Both teams had a callback due during inference in all 32 BedWars games but only two of 16 Cannon Duels. In seven duels, we recorded none on either team. The Cannon results tell us little about how bots would perform if both teams relied on callbacks.
 
-We tested one map per task. To measure whether advice transfers, we would randomize note delivery after a common first game and vary the layout on retry.
+We used one map per task. To test whether advice transfers, we would randomize note delivery after a common first game and change the map on retry.
 
 \input{sources}
 \end{multicols}
